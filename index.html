@@ -36,7 +36,7 @@
     *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 
-  /* ---------- SKY ---------- */
+  /* ---------- CIELO ---------- */
   #sky{
     position: fixed;
     inset: 0;
@@ -78,7 +78,7 @@
     opacity: 0.9;
   }
 
-  /* ---------- SCENE WRAPPER ---------- */
+  /* ---------- WRAPPER DE LA ESCENA ---------- */
   #scene{
     position: fixed;
     inset: 0;
@@ -105,7 +105,7 @@
     to{ opacity:1; transform: translateY(0); }
   }
 
-  /* ---------- ENVELOPE ---------- */
+  /* ---------- SOBRE ---------- */
   #envelope-wrap{
     position: relative;
     width: min(420px, 82vw);
@@ -146,7 +146,7 @@
   }
 
   .env-body::before{
-    /* bottom triangle flap (front pocket) */
+    /* SOLAPA DEL SOBRE */
     content:"";
     position:absolute;
     left: 0; right: 0; bottom: 0;
@@ -242,7 +242,7 @@
     to{ opacity: 0; visibility: hidden; }
   }
 
-  /* ---------- LETTER VIEW ---------- */
+  /* ---------- VISTA DE LA CARTA ---------- */
   #letter-view{
     position: fixed;
     inset: 0;
@@ -378,7 +378,7 @@
     letter-spacing: 0.08em;
   }
 
-  /* small stars sprinkled subtly behind the letter on very tall viewports */
+  /* estrellitas pequenas */
   #letter-view::-webkit-scrollbar{ width: 8px; }
   #letter-view::-webkit-scrollbar-thumb{ background: rgba(228,200,118,0.3); border-radius: 4px; }
 
@@ -442,7 +442,7 @@
 </div>
 
 <script>
-  // Generate starfield
+  // CAMPO ESTELAR
   const starsContainer = document.getElementById('stars-container');
   const starCount = window.innerWidth < 600 ? 70 : 130;
   for (let i = 0; i < starCount; i++) {
@@ -458,7 +458,7 @@
     starsContainer.appendChild(star);
   }
 
-  // Occasional shooting star
+  // Shooting de estrellas aleatorio
   function spawnShootingStar(){
     const s = document.createElement('div');
     s.className = 'shooting-star';
@@ -481,7 +481,7 @@
   setInterval(spawnShootingStar, 4500);
   setTimeout(spawnShootingStar, 1800);
 
-  // Envelope interaction
+  // Sobre interactivo
   const envelope = document.getElementById('envelope-wrap');
   const scene = document.getElementById('scene');
   const letterView = document.getElementById('letter-view');
